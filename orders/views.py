@@ -6,7 +6,7 @@ from django.core.exceptions import PermissionDenied
 from django.shortcuts import get_object_or_404, redirect, render
 
 from accounts.permissions import require_order_owner
-from common.exceptions import ShopFlowError
+from common.exceptions import InsufficientStockError
 from inventory.services import reduce_stock
 from products.models import Product
 
@@ -34,7 +34,7 @@ def checkout(request, slug):
         try:
             order = place_order(request.user, product, request.POST.get("quantity"))
             return redirect("order-detail", order_id=order.id)
-        except ShopFlowError as exc:
+        except InsufficientStockError as exc:
             return render(request, "orders/checkout.html", {"product": product, "error": str(exc)})
     return render(request, "orders/checkout.html", {"product": product})
 
