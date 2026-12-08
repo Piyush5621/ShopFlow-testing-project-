@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Reports</h1>
+<div class="stats">
+    <article class="card"><span>Total orders</span><strong>{{ total_orders }}</strong></article>
+    <article class="card"><span>Revenue</span><strong>${{ revenue }}</strong></article>
+    <article class="card"><span>Pending</span><strong>{{ pending_orders }}</strong></article>
+</div>
+<h2>Product sales</h2>
+<ul>{% for row in product_sales %}<li>{{ row.product__name }}: {{ row.quantity }} sold</li>{% endfor %}</ul>
+<h2>Low stock</h2>
+<ul>{% for stock in low_stock %}<li>{{ stock.product.name }}: {{ stock.quantity }}</li>{% endfor %}</ul>
+{% endblock %}

@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block content %}
+<article class="card">
+    <h1>{{ product.name }}</h1>
+    <p>{{ product.description }}</p>
+    <strong>${{ product.price }}</strong>
+    {% if user.is_authenticated %}
+        <p><a class="button" href="{% url 'checkout' product.slug %}">Buy</a></p>
+    {% else %}
+        <p><a href="{% url 'login' %}">Login to purchase</a></p>
+    {% endif %}
+</article>
+{% endblock %}

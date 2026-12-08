@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Order #{{ order.id }}</h1>
+<p>Status: {{ order.status }}</p>
+<p>Total: ${{ order.total }}</p>
+<ul>
+{% for item in order.items.all %}
+    <li>{{ item.quantity }} × {{ item.product.name }}</li>
+{% endfor %}
+</ul>
+{% if order.status != "cancelled" %}
+<a class="button" href="{% url 'order-cancel' order.id %}">Cancel Order</a>
+{% endif %}
+{% endblock %}
