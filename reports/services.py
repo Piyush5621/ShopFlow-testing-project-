@@ -19,12 +19,14 @@ def pending_order_count():
 
 
 def list_product_sales():
-    return (
-        OrderItem.objects.select_related("order", "product")
-        .values("product__name")
-        .annotate(quantity=Sum("quantity"), revenue=Sum("unit_price"))
-        .order_by("-quantity")
-    )
+    rows = []
+    for item in OrderItem.objects.all():
+        rows.append({
+            "product__name": item.product.name,
+            "quantity": item.quantity,
+            "revenue": item.unit_price,
+        })
+    return rows
 
 
 def list_low_stock_products():
