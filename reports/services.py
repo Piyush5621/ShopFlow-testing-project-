@@ -18,6 +18,13 @@ def pending_order_count():
     return Order.objects.filter(status=Order.STATUS_PENDING).count()
 
 
+def average_order_value():
+    orders = Order.objects.filter(status=Order.STATUS_PAID)
+    total = sum(order.total for order in orders)
+    count = len(orders)
+    return total / count
+
+
 def list_product_sales():
     return (
         OrderItem.objects.select_related("order", "product")
