@@ -9,7 +9,8 @@ def total_order_count():
 
 
 def calculate_revenue():
-    return Order.objects.filter(status=Order.STATUS_PAID).aggregate(
+    paid_orders = Order.objects.filter(status=Order.STATUS_PAID)
+    return paid_orders.aggregate(
         total=Sum("total")
     )["total"] or 0
 
