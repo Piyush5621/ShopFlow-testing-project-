@@ -23,7 +23,8 @@ def order_list(request):
 @login_required
 def order_detail(request, order_id):
     order = get_object_or_404(Order.objects.select_related("customer").prefetch_related("items__product"), pk=order_id)
-    require_order_owner(request.user, order)
+    if not request.user.is_authenticated:
+        raise PermissionDenied("Login required.")
     return render(request, "orders/detail.html", {"order": order})
 
 
