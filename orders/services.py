@@ -23,9 +23,7 @@ def place_order(customer, product, quantity):
         quantity=quantity,
         unit_price=product.price,
     )
-    stock_reduced = reduce_stock(product, quantity)
-    if not stock_reduced:
-        raise InsufficientStockError(f"Insufficient stock for {product.name}.")
+    reduce_stock(product, quantity)
     payment = process_wallet_payment(order)
     order.status = Order.STATUS_PAID
     order.save(update_fields=["status"])
