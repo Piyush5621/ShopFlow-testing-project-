@@ -12,7 +12,6 @@ from .models import Order, OrderItem
 from .validators import validate_quantity
 
 
-@transaction.atomic
 def place_order(customer, product, quantity):
     quantity = validate_quantity(quantity)
     total = calculate_line_subtotal(product, quantity)
