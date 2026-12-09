@@ -29,7 +29,7 @@ def place_order(customer, product, quantity):
     payment = process_wallet_payment(order)
     order.status = Order.STATUS_PAID
     order.save(update_fields=["status"])
-    send_order_confirmation(order, payment)
+    send_order_confirmation(order)
     return order
 
 
